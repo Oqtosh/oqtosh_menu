@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>OQTOSH | Qashqadaryo Milliy Taomlari</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+    <style>
+        :root {
+            --gold: #c5a059;
+            --chocolate: #2b1d0e;
+            --light: #f8f5f0;
+            --edit-bg: #4a3728;
+            --success: #28a745;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--chocolate);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .brand { font-family: 'Playfair Display', serif; }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 15px 5%;
+            background: rgba(43, 29, 14, 0.95); backdrop-filter: blur(10px);
+            z-index: 3000; display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+        }
+        nav.sticky { padding: 10px 5%; background: var(--chocolate); box-shadow: 0 5px 20px rgba(0,0,0,0.5); }
+        .brand { color: #fff; font-size: 1.5rem; text-decoration: none; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+        .nav-logo { height: 35px; width: auto; }
+
+        nav ul { display: flex; list-style: none; }
+        nav ul li a { color: var(--white); text-decoration: none; margin-left: 25px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; }
+
+        .menu-toggle { display: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+
+        /* Hero Section */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                        url('https://images.unsplash.com/photo-1529193591184-b1d58b34ecdf?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+        }
+        .hero-logo { max-width: 300px; width: 100%; filter: drop-shadow(0 0 20px rgba(197, 160, 89, 0.4)); margin-bottom: 15px; }
+
+        /* Menu Section */
+        section { padding: 40px 5%; }
+        .section-title { text-align: center; margin-bottom: 40px; }
+        .section-title h2 {
+            font-size: 2.2rem; color: var(--gold); text-transform: uppercase;
+            display: flex; align-items: center; justify-content: center; gap: 15px;
+        }
+        .title-logo { height: 40px; width: auto; }
+
+        /* Menu Tabs */
+        .menu-tabs {
+            display: flex; justify-content: flex-start; gap: 8px; margin-bottom: 40px;
+            overflow-x: auto; padding-bottom: 10px; scrollbar-width: none;
+        }
+        .menu-tabs::-webkit-scrollbar { display: none; }
+        .tab-btn {
+            padding: 10px 25px; border: 1px solid var(--gold); background: transparent;
+            color: var(--light); cursor: pointer; text-transform: uppercase;
+            font-size: 0.8rem; white-space: nowrap; border-radius: 50px; transition: 0.3s;
+        }
+        .tab-btn.active { background: var(--gold); color: var(--chocolate); font-weight: bold; }
+
+        /* Categories */
+        .menu-category { display: none; margin-bottom: 50px; }
+        .menu-category.active { display: block; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .category-header { display: flex; align-items: center; margin-bottom: 30px; }
+        .category-header h3 {
+            font-size: 1.8rem; color: var(--gold); white-space: nowrap;
+            margin-right: 20px; display: flex; align-items: center; gap: 15px;
+        }
+        .category-logo { height: 30px; width: auto; opacity: 0.8; }
+        .line { flex-grow: 1; height: 1px; background: rgba(197, 160, 89, 0.3); }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px 40px;
+        }
+
+        .menu-item {
+            display: flex; gap: 15px; padding: 15px; background: rgba(255,255,255,0.03); border-radius: 15px; border: 1px solid rgba(197, 160, 89, 0.1); position: relative;
+        }
+        .item-img-container { position: relative; width: 90px; height: 90px; flex-shrink: 0; }
+        .item-img { width: 100%; height: 100%; border-radius: 12px; object-fit: cover; background: #1a1108; border: 1px solid rgba(197, 160, 89, 0.2); }
+        .img-edit-btn { display: none; position: absolute; bottom: -5px; right: -5px; background: var(--gold); color: white; width: 30px; height: 30px; border-radius: 50%; font-size: 0.8rem; align-items: center; justify-content: center; cursor: pointer; border: 2px solid var(--chocolate); z-index: 10; }
+
+        .item-content { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+        .item-header { display: flex; justify-content: space-between; align-items: baseline; }
+        .item-header h4 { font-size: 1.1rem; text-transform: uppercase; color: #fff; margin-bottom: 5px; }
+        .item-desc { font-size: 0.85rem; color: var(--gray); font-style: italic; margin-top: 4px; }
+        .item-price { color: var(--gold); font-weight: 600; font-size: 1.1rem; margin-top: 5px; }
+
+        /* Admin/Buttons */
+        .admin-controls { position: fixed; bottom: 20px; right: 20px; z-index: 5000; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+        .admin-btn { width: 60px; height: 60px; border-radius: 50%; background: var(--gold); color: var(--chocolate); border: none; cursor: pointer; display: flex; justify-content: center; align-items: center; font-size: 1.4rem; box-shadow: 0 5px 20px rgba(0,0,0,0.6); transition: 0.3s; }
+        .add-item-btn { display: none; background: var(--success); color: white; border: none; padding: 5px 12px; border-radius: 3px; cursor: pointer; font-size: 0.7rem; text-transform: uppercase; margin-left: 15px; }
+        .delete-item { display: none; color: #ff4d4d; cursor: pointer; margin-left: 15px; font-size: 1.1rem; }
+        [contenteditable="true"] { outline: 1px dashed var(--gold); background-color: var(--edit-bg) !important; padding: 2px; }
+
+        footer { text-align: center; padding: 50px 5% 25px; background: #1a1108; border-top: 1px solid rgba(197, 160, 89, 0.2); }
+
+        @media (max-width: 768px) {
+            .hero { height: 50vh; }
+            .hero-logo { max-width: 280px; }
+            .section-title h2 { font-size: 1.8rem; }
+            .menu-tabs { margin-bottom: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <input type="file" id="image-input" style="display: none;" accept="image/*">
+
+    <nav>
+        <a href="#" class="brand"><img src="logo.png" alt="Logo" class="nav-logo"> OQTOSH</a>
+    </nav>
+
+    <div class="hero">
+        <img src="logo.png" alt="Oqtosh Logo" class="hero-logo">
+        <p style="color: var(--gold); letter-spacing: 3px; font-weight: 600; margin-top: 10px; text-transform: uppercase;">Qashqadaryo Milliy Taomlari</p>
+    </div>
+
+    <section id="menu">
+        <div class="section-title">
+            <h2><img src="logo.png" class="title-logo"> Bizning Menyu</h2>
+        </div>
+
+        <div class="menu-tabs" id="tabs-container"></div>
+        <div id="menu-container">
+            <p style="text-align: center; color: var(--gold); padding: 40px;">Menyu yuklanmoqda...</p>
+        </div>
+    </section>
+
+    <div class="admin-controls">
+        <button class="admin-btn" id="edit-btn" title="Admin rejimi"><i class="fas fa-edit"></i></button>
+    </div>
+
+    <footer>
+        <div style="margin-bottom: 20px;"><img src="logo.png" style="height:60px; opacity:0.8;"></div>
+        <p>Yakkabog' tumani, Oqtosh MFY | Tel: +998 90 444 17 71</p>
+        <p style="margin-top: 20px; opacity: 0.5; font-size: 0.7rem;">&copy; 2024 OQTOSH RESTAURANT.</p>
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBGIoJu9Tc2Ve__BJeJmM2HsWHopdkk9YY",
+            authDomain: "mydevicescontroller.firebaseapp.com",
+            databaseURL: "https://mydevicescontroller-default-rtdb.firebaseio.com",
+            projectId: "mydevicescontroller",
+            storageBucket: "mydevicescontroller.firebasestorage.app",
+            appId: "1:678615722465:android:55a7e86b4657ec57d78aa0"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const menuRef = ref(db, 'restaurant_menu_final_v10');
+
+        let categories = ["Salatlar", "Suyuq Taomlar", "Quyuq Taomlar", "Maxsus Taomlar", "Non va Choy", "Desertlar", "Ichimliklar", "Spirtli Ichimliklar", "Sigaretlar"];
+        let menuData = categories.map(c => ({ cat: c, items: [] }));
+        let isEditMode = false;
+        let currentImgTarget = { g: 0, i: 0 };
+
+        const container = document.getElementById('menu-container');
+        const tabsBox = document.getElementById('tabs-container');
+        const fileInput = document.getElementById('image-input');
+
+        onValue(menuRef, (snapshot) => {
+            if (snapshot.exists()) {
+                const cloudData = snapshot.val();
+                menuData = categories.map(localCat => {
+                    const match = cloudData.find(c => c.cat === localCat.cat);
+                    return match ? match : localCat;
+                });
+            }
+            renderMenu();
+        });
+
+        function renderMenu(activeTab = 'Barchasi') {
+            container.innerHTML = '';
+            tabsBox.innerHTML = `<button class="tab-btn ${activeTab==='Barchasi'?'active':''}" onclick="window.switchTab('Barchasi')">Barchasi</button>`;
+
+            menuData.forEach((group, gIdx) => {
+                tabsBox.innerHTML += `<button class="tab-btn ${activeTab===group.cat?'active':''}" onclick="window.switchTab('${group.cat}')">${group.cat}</button>`;
+                if (activeTab !== 'Barchasi' && activeTab !== group.cat) return;
+
+                const catDiv = document.createElement('div');
+                catDiv.className = 'menu-category active';
+                catDiv.innerHTML = `
+                    <div class="category-header">
+                        <h3><img src="logo.png" class="category-logo"> ${group.cat}</h3>
+                        <div class="line"></div>
+                        <button class="add-item-btn" style="display:${isEditMode?'block':'none'}" onclick="window.addItem(${gIdx})">+ Qo'shish</button>
+                    </div>
+                    <div class="menu-grid">
+                        ${group.items.map((it, iIdx) => `
+                            <div class="menu-item">
+                                <div class="item-img-container">
+                                    <img src="${it.i || 'https://via.placeholder.com/150?text=OQTOSH'}" class="item-img">
+                                    <div class="img-edit-btn" style="display:${isEditMode?'flex':'none'}" onclick="window.triggerImg(${gIdx},${iIdx})"><i class="fas fa-camera"></i></div>
+                                </div>
+                                <div class="item-content">
+                                    <div class="item-header">
+                                        <h4 contenteditable="${isEditMode}" oninput="window.upd(${gIdx},${iIdx},'n',this.innerText)">${it.n}</h4>
+                                        <i class="fas fa-trash delete-item" style="display:${isEditMode?'block':'none'}" onclick="window.del(${gIdx},${iIdx})"></i>
+                                    </div>
+                                    <p class="item-desc" contenteditable="${isEditMode}" oninput="window.upd(${gIdx},${iIdx},'d',this.innerText)">${it.d}</p>
+                                    <div class="item-price" contenteditable="${isEditMode}" oninput="window.upd(${gIdx},${iIdx},'p',this.innerText)">${it.p}</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(catDiv);
+            });
+        }
+
+        window.switchTab = (t) => renderMenu(t);
+        window.upd = (g, i, f, v) => { menuData[g].items[i][f] = v; };
+        window.addItem = (gIdx) => { menuData[gIdx].items.push({n:"Yangi taom", d:"Tarkibi", p:"0", i:""}); renderMenu(); };
+        window.del = (g, i) => { if(confirm("O'chirilsinmi?")) { menuData[g].items.splice(i, 1); renderMenu(); } };
+        window.triggerImg = (g, i) => { currentImgTarget = { g, i }; fileInput.click(); };
+
+        fileInput.onchange = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const MAX_WIDTH = 400;
+                    const scale = MAX_WIDTH / img.width;
+                    canvas.width = MAX_WIDTH; canvas.height = img.height * scale;
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    menuData[currentImgTarget.g].items[currentImgTarget.i].i = canvas.toDataURL('image/jpeg', 0.6);
+                    renderMenu();
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        const editBtn = document.getElementById('edit-btn');
+        let pressTimer;
+        editBtn.onmousedown = editBtn.ontouchstart = () => { if(!isEditMode) pressTimer = setTimeout(() => { if(prompt("Parol:")==="superadmin") { isEditMode=true; toggleUI(); } }, 1000); };
+        editBtn.onmouseup = editBtn.ontouchend = () => clearTimeout(pressTimer);
+        editBtn.onclick = () => { if(isEditMode) { isEditMode=false; set(menuRef, menuData).then(() => alert("Saqlandi!")); toggleUI(); } };
+        function toggleUI() { editBtn.innerHTML = isEditMode ? '<i class="fas fa-check"></i>' : '<i class="fas fa-edit"></i>'; renderMenu(); }
+    </script>
+</body>
+</html>
